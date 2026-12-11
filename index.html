@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad mi pequeña Andrea ✨</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Great Vibes & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold-primary: #ffd700;
+            --gold-light: #ffec8b;
+            --gold-dark: #b8860b;
+            --christmas-red: #d90429;
+            --christmas-red-dark: #8d0801;
+            --bg-night: #060d18;
+            --bg-forest: #0a1f1c;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 215, 0, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top center, #112936 0%, var(--bg-forest) 45%, var(--bg-night) 100%);
+            color: #f8f9fa;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas de nieve de fondo */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Contenedor principal sobre la nieve */
+        .main-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Tipografías y colores */
+        .text-cursive {
+            font-family: 'Great Vibes', cursive;
+            letter-spacing: 1px;
+        }
+
+        .text-gold {
+            color: var(--gold-primary) !important;
+        }
+
+        .title-gold {
+            background: linear-gradient(135deg, #fff6b3 0%, var(--gold-primary) 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 15px rgba(255, 215, 0, 0.25);
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            background: linear-gradient(to right, #fff8cc, #ffd700, #ffae00, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.35));
+            animation: floatTitle 4s ease-in-out infinite;
+        }
+
+        @keyframes floatTitle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Tarjetas Glassmorphism */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(255, 215, 0, 0.04);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 215, 0, 0.5);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 215, 0, 0.12);
+        }
+
+        /* Botón Dorado Personalizado */
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+            color: #141414;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 24px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #ffe44d 0%, #ffd700 100%);
+            color: #000;
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.55);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* Árbol Interactivo */
+        .tree-container svg {
+            max-width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .star-top {
+            fill: #ffd700;
+            cursor: pointer;
+            transform-origin: 150px 42px;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+            transition: transform 0.3s ease, filter 0.3s ease;
+            animation: starPulse 2.5s infinite alternate;
+        }
+
+        .star-top:hover {
+            transform: scale(1.2) rotate(12deg);
+            filter: drop-shadow(0 0 22px #fff275);
+        }
+
+        .star-burst {
+            animation: burstSpin 0.8s ease-out !important;
+        }
+
+        @keyframes starPulse {
+            from { filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6)); }
+            to { filter: drop-shadow(0 0 18px rgba(255, 235, 100, 1)); }
+        }
+
+        @keyframes burstSpin {
+            0% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 30px #ffffff); }
+            50% { transform: scale(1.45) rotate(180deg); filter: drop-shadow(0 0 40px #ffd700); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        .tree-ornament {
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.25s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .tree-ornament:hover {
+            transform: scale(1.3);
+            filter: brightness(1.3) drop-shadow(0 0 10px currentColor);
+        }
+
+        .ornament-glow {
+            transform: scale(1.45) !important;
+            filter: brightness(1.8) drop-shadow(0 0 18px #ffffff) !important;
+        }
+
+        /* Sobre / Carta Especial */
+        .envelope-wrapper {
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .envelope-card {
+            background: linear-gradient(145deg, rgba(139, 0, 0, 0.45), rgba(45, 10, 18, 0.85));
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 20px;
+            padding: 32px 20px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .envelope-wrapper:hover .envelope-card {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--gold-primary);
+            box-shadow: 0 18px 40px rgba(217, 4, 41, 0.35), 0 0 20px rgba(255, 215, 0, 0.25);
+        }
+
+        .envelope-seal {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 16px;
+            background: radial-gradient(circle at 30% 30%, #ff3b5c, #9b001d);
+            border: 3px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            color: var(--gold-primary);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.4s ease;
+        }
+
+        .envelope-wrapper:hover .envelope-seal {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        /* Modal de Carta */
+        .letter-modal-body {
+            background: linear-gradient(160deg, #131c2e 0%, #0b1320 100%);
+            border: 2px solid var(--gold-primary);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .letter-paper {
+            background: rgba(255, 250, 240, 0.04);
+            border: 1px dashed rgba(255, 215, 0, 0.35);
+            border-radius: 18px;
+            padding: 28px;
+            position: relative;
+            line-height: 1.8;
+            color: #f1f5f9;
+        }
+
+        .stamp-icon {
+            display: inline-block;
+            background: rgba(217, 4, 41, 0.25);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: var(--gold-primary);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+
+        /* SECCIÓN DE REGALOS INTERACTIVOS */
+        .gift-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 28, 46, 0.65) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 22px;
+            padding: 28px 20px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 215, 0, 0.25);
+        }
+
+        /* Caja de Regalo CSS Pura con Moño */
+        .gift-box-visual {
+            width: 100px;
+            height: 95px;
+            position: relative;
+            margin: 15px auto 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-card:hover .gift-box-visual {
+            animation: giftWiggle 0.6s ease-in-out infinite;
+        }
+
+        @keyframes giftWiggle {
+            0%, 100% { transform: rotate(0deg) scale(1.05); }
+            25% { transform: rotate(-6deg) scale(1.08); }
+            75% { transform: rotate(6deg) scale(1.08); }
+        }
+
+        .gift-lid {
+            width: 108px;
+            height: 24px;
+            border-radius: 6px;
+            position: absolute;
+            top: 12px;
+            left: -4px;
+            z-index: 3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            transition: transform 0.4s ease;
+        }
+
+        .gift-base {
+            width: 96px;
+            height: 62px;
+            border-radius: 0 0 10px 10px;
+            position: absolute;
+            bottom: 0;
+            left: 2px;
+            z-index: 2;
+            box-shadow: inset 0 -8px 15px rgba(0,0,0,0.25);
+        }
+
+        /* Listones verticales y horizontales */
+        .gift-ribbon-v {
+            width: 18px;
+            height: 100%;
+            background: linear-gradient(90deg, #e6b800, #fff099, #d4af37);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .gift-lid .gift-ribbon-v {
+            width: 20px;
+        }
+
+        /* Moño superior */
+        .gift-bow {
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 46px;
+            height: 20px;
+            z-index: 4;
+        }
+
+        .gift-bow::before,
+        .gift-bow::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 18px;
+            border: 4px solid #ffd700;
+            border-radius: 50% 50% 0 50%;
+            background: rgba(255, 215, 0, 0.25);
+        }
+
+        .gift-bow::before {
+            left: 0;
+            transform: rotate(-15deg);
+        }
+
+        .gift-bow::after {
+            right: 0;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(15deg);
+        }
+
+        /* Variantes de color para las cajas */
+        .gift-red .gift-lid, .gift-red .gift-base {
+            background: linear-gradient(135deg, #e63946, #9b001d);
+        }
+        .gift-emerald .gift-lid, .gift-emerald .gift-base {
+            background: linear-gradient(135deg, #2a9d8f, #134e4a);
+        }
+        .gift-royal .gift-lid, .gift-royal .gift-base {
+            background: linear-gradient(135deg, #4361ee, #1d3557);
+        }
+        .gift-purple .gift-lid, .gift-purple .gift-base {
+            background: linear-gradient(135deg, #9d4edd, #3c096c);
+        }
+        .gift-crimson-gold .gift-lid, .gift-crimson-gold .gift-base {
+            background: linear-gradient(135deg, #b5179e, #560bad);
+        }
+
+        /* Estado Abierto del Regalo */
+        .gift-card.opened .gift-lid {
+            transform: translateY(-14px) rotate(-12deg);
+        }
+
+        .gift-status-badge {
+            font-size: 0.78rem;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .badge-closed {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--gold-primary);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+
+        .badge-opened {
+            background: rgba(46, 204, 113, 0.2);
+            color: #6ee7b7;
+            border: 1px solid rgba(46, 204, 113, 0.45);
+        }
+
+        /* Modal de Regalo Abierto */
+        .gift-reveal-img-wrapper {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            max-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #182640 0%, #090f1a 100%);
+        }
+
+        .gift-reveal-img {
+            width: 100%;
+            max-height: 376px;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .gift-reveal-img-wrapper:hover .gift-reveal-img {
+            transform: scale(1.03);
+        }
+
+        /* ==========================================================================
+           CUPÓN NAVIDEÑO IMPRIMIBLE (ESTILO MEJORADO)
+           ========================================================================== */
+        .coupon-wrapper {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .golden-coupon {
+            background: linear-gradient(135deg, #4a0410 0%, #240610 50%, #160c1c 100%);
+            border: 2px solid var(--gold-primary);
+            border-radius: 24px;
+            padding: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+
+        .coupon-inner {
+            border: 2px dashed rgba(255, 215, 0, 0.65);
+            border-radius: 18px;
+            padding: 32px 26px;
+            position: relative;
+            background: radial-gradient(circle at top right, rgba(255, 215, 0, 0.12), transparent 60%);
+        }
+
+        /* Muescas circulares estilo boleto */
+        .coupon-notch-left,
+        .coupon-notch-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            background: var(--bg-night);
+            border: 2px solid var(--gold-primary);
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        .coupon-notch-left {
+            left: -16px;
+        }
+
+        .coupon-notch-right {
+            right: -16px;
+        }
+
+        .coupon-seal {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffe66d, #b8860b);
+            color: #1f1100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 0 0 3px rgba(74, 4, 16, 0.35);
+            transform: rotate(-10deg);
+        }
+
+        .coupon-use-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            border-radius: 12px;
+            padding: 8px 18px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            user-select: none;
+        }
+
+        .coupon-use-box:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .coupon-use-box.used {
+            background: rgba(255, 215, 0, 0.28);
+            border-color: var(--gold-primary);
+            text-decoration: line-through;
+            opacity: 0.85;
+        }
+
+        .print-only-bar {
+            display: none;
+        }
+
+        /* ESTILOS EXCLUSIVOS A LA HORA DE IMPRIMIR EL CUPÓN */
+        @media print {
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+
+            body {
+                background: #ffffff !important;
+                color: #111111 !important;
+                min-height: auto !important;
+            }
+
+            #snowCanvas,
+            header,
+            section:not(#couponSection),
+            footer,
+            .no-print,
+            .custom-toast,
+            .modal {
+                display: none !important;
+            }
+
+            .main-wrapper {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+
+            #couponSection {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .coupon-wrapper {
+                max-width: 780px !important;
+                margin: 15px auto !important;
+            }
+
+            /* Marcas de tijeras arriba y abajo del cupón */
+            .coupon-wrapper::before,
+            .coupon-wrapper::after {
+                content: "✂ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - ✂";
+                display: block;
+                text-align: center;
+                color: #888888;
+                font-size: 11px;
+                letter-spacing: 3px;
+            }
+
+            .coupon-wrapper::before {
+                margin-bottom: 10px;
+            }
+
+            .coupon-wrapper::after {
+                margin-top: 10px;
+            }
+
+            /* Tarjeta en papel marfil con doble marco dorado de lujo */
+            .golden-coupon {
+                background: #fffdf6 !important;
+                border: 4px double #b8860b !important;
+                border-radius: 22px !important;
+                padding: 14px !important;
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .coupon-inner {
+                border: 2px solid #d4af37 !important;
+                border-radius: 16px !important;
+                background: radial-gradient(circle, #ffffff 35%, #fdf5e0 100%) !important;
+                padding: 30px 28px !important;
+            }
+
+            .coupon-notch-left,
+            .coupon-notch-right {
+                background: #ffffff !important;
+                border: 2px solid #b8860b !important;
+            }
+
+            .coupon-badge-print {
+                background: #fdf0cc !important;
+                color: #7c5600 !important;
+                border: 1.5px solid #b8860b !important;
+                font-weight: 700 !important;
+            }
+
+            .coupon-seal {
+                background: radial-gradient(circle at 30% 30%, #ffe66d, #c59216) !important;
+                color: #2b1800 !important;
+                border: 2px solid #8a6200 !important;
+                box-shadow: none !important;
+            }
+
+            .title-gold,
+            .text-gold {
+                background: none !important;
+                -webkit-text-fill-color: #8d0801 !important;
+                color: #8d0801 !important;
+                text-shadow: none !important;
+            }
+
+            #couponSection .text-light,
+            #couponSection p,
+            #couponSection span,
+            #couponSection small {
+                color: #1f1f1f !important;
+            }
+
+            .coupon-use-box {
+                border: 1.5px dashed #8d0801 !important;
+                background: #ffffff !important;
+                padding: 10px 22px !important;
+            }
+
+            .coupon-use-box i {
+                color: #b8860b !important;
+            }
+
+            .print-only-bar {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 18px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(184, 134, 11, 0.4);
+                font-size: 0.85rem;
+                color: #444444 !important;
+            }
+        }
+
+        /* Partículas de confeti al abrir regalo */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        /* Toast de notificación elegante (sin alert) */
+        .custom-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(15, 25, 42, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--gold-primary);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 1060;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .custom-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 215, 0, 0.15);
+            background: rgba(5, 10, 18, 0.6);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nieve animada de fondo -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Contenedor Principal -->
+    <div class="main-wrapper container py-4 py-md-5">
+        
+        <!-- ENCABEZADO / HERO -->
+        <header class="text-center mb-5">
+            <div class="d-inline-block px-3 py-1 rounded-pill mb-3" style="background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.3);">
+                <small class="text-gold fw-medium"><i class="fa-solid fa-sparkles me-1"></i> Un detalle especial para ti</small>
+            </div>
+            
+            <h1 class="hero-title mb-4">Feliz Navidad mi pequeña Andrea</h1>
+            
+            <div class="glass-card p-4 mx-auto" style="max-width: 780px;">
+                <p class="lead mb-0 text-light" style="line-height: 1.8; font-weight: 300;">
+                    <i class="fa-solid fa-quote-left text-gold me-2 opacity-75"></i>
+                    Holaaa, esta ves el que te escribe y te dedica esto es el niño al que conociste hace un año. 
+                    <span class="text-gold fw-semibold">alexyto</span> lo solias llamar y a el le encantaba. 
+                    quieres saber un poco mas de lo recuerdo a tu lado?? <span class="text-warning fw-semibold">Quedate!!!</span>
+                    <i class="fa-solid fa-quote-right text-gold ms-2 opacity-75"></i>
+                </p>
+            </div>
+        </header>
+
+        <!-- SECCIÓN PRINCIPAL: ÁRBOL & CARTA NAVIDEÑA -->
+        <section class="row g-4 my-4 align-items-stretch">
+            
+            <!-- Columna Árbol de Navidad Interactivo -->
+            <div class="col-lg-6 text-center">
+                <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h3 class="title-gold h4 mb-2"><i class="fa-solid fa-tree me-2"></i> El Árbol de los Deseos</h3>
+                        <p class="small text-light opacity-75">Toca la estrella o las esferas para hacerlas sonar y encender la magia</p>
+                    </div>
+                    
+                    <div class="tree-container my-2">
+                        <svg width="280" height="350" viewBox="0 0 300 400" id="interactiveTree">
+                            <!-- Resplandor detrás del árbol -->
+                            <circle cx="150" cy="210" r="130" fill="url(#treeAura)" opacity="0.45" />
+                            
+                            <!-- Tronco -->
+                            <rect x="135" y="320" width="30" height="60" rx="5" fill="#5c2c16" />
+                            <rect x="120" y="370" width="60" height="15" rx="4" fill="#3a1b0d" />
+
+                            <!-- Capas de Árbol -->
+                            <polygon points="150,50 260,160 210,160 270,240 220,240 280,330 20,330 80,240 30,240 90,160 40,160" 
+                                     fill="url(#treeGradient)" filter="drop-shadow(0px 10px 15px rgba(0,0,0,0.6))"/>
+
+                            <!-- Guirnaldas decorativas sutiles -->
+                            <path d="M 95 155 Q 150 185 205 155" stroke="rgba(255,215,0,0.45)" stroke-width="2.5" fill="none" stroke-dasharray="5,5"/>
+                            <path d="M 75 235 Q 150 275 225 235" stroke="rgba(255,215,0,0.45)" stroke-width="2.5" fill="none" stroke-dasharray="5,5"/>
+
+                            <!-- Gradientes -->
+                            <defs>
+                                <radialGradient id="treeAura" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ffd700" stop-opacity="0.35"/>
+                                    <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="treeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#22633b" />
+                                    <stop offset="50%" stop-color="#113b22" />
+                                    <stop offset="100%" stop-color="#081f11" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Estrella Principal -->
+                            <polygon class="star-top" id="topStar" points="150,15 158,35 180,35 162,48 168,70 150,55 132,70 138,48 120,35 142,35" onclick="triggerStarEffect()"/>
+
+                            <!-- Esferas Navideñas Interactivas -->
+                            <circle class="tree-ornament" cx="150" cy="110" r="10" fill="#ff2a3f" onclick="playOrnamentBell(523.25, this)"/>
+                            <circle class="tree-ornament" cx="110" cy="170" r="11" fill="#ffd700" onclick="playOrnamentBell(659.25, this)"/>
+                            <circle class="tree-ornament" cx="190" cy="180" r="10" fill="#3498db" onclick="playOrnamentBell(783.99, this)"/>
+                            <circle class="tree-ornament" cx="80"  cy="250" r="12" fill="#e74c3c" onclick="playOrnamentBell(880.00, this)"/>
+                            <circle class="tree-ornament" cx="150" cy="230" r="11" fill="#ffd700" onclick="playOrnamentBell(987.77, this)"/>
+                            <circle class="tree-ornament" cx="220" cy="260" r="12" fill="#2ecc71" onclick="playOrnamentBell(1046.50, this)"/>
+                            <circle class="tree-ornament" cx="115" cy="300" r="13" fill="#9b59b6" onclick="playOrnamentBell(1174.66, this)"/>
+                            <circle class="tree-ornament" cx="185" cy="300" r="13" fill="#e67e22" onclick="playOrnamentBell(1318.51, this)"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <button class="btn btn-gold mt-2" id="btnMelody" onclick="playJingleBellTune()">
+                            <i class="fa-solid fa-music me-2"></i> Tocar Melodía Dulce
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Carta Navideña Especial -->
+            <div class="col-lg-6 text-center">
+                <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h3 class="title-gold h4 mb-2"><i class="fa-solid fa-envelope-open-text me-2"></i> Carta Navideña Especial</h3>
+                        <p class="small text-light opacity-75 mb-4">Haz clic en el sello para desplegar un mensaje guardado en el corazón de la Navidad.</p>
+                    </div>
+
+                    <div class="envelope-wrapper mx-auto my-auto w-100" style="max-width: 380px;" onclick="openSpecialLetter()">
+                        <div class="envelope-card">
+                            <div class="envelope-seal">
+                                <i class="fa-solid fa-stamp"></i>
+                            </div>
+                            <h4 class="text-gold h5 mb-2">Carta de Nochebuena</h4>
+                            <p class="text-cursive fs-3 mb-3 text-white">Para una persona muy especial</p>
+                            <span class="badge rounded-pill bg-danger px-4 py-2 fs-6 shadow-sm">
+                                <i class="fa-solid fa-heart me-1"></i> Abrir Mensaje
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="small text-gold opacity-75 mt-4 mb-0">✨ Contiene buenos deseos y espíritu de paz</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: REGALOS ESPECIALES PARA TI -->
+        <section class="my-5 pt-3">
+            <div class="text-center mb-4">
+                <h2 class="title-gold h2 mb-2"><i class="fa-solid fa-gifts me-2"></i> Regalos Especiales para Ti</h2>
+                <p class="text-light opacity-75 mx-auto" style="max-width: 620px;">
+                    Debajo del árbol dejé cinco cajitas con recuerdos y deseos pensados especialmente para ti, Andrea. Toca cada regalo para descubrir la foto y el mensaje que guarda dentro.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center" id="giftsContainer">
+                <!-- Regalo 1 -->
+                <div class="col-sm-6 col-lg-4">
+                    <div class="gift-card gift-red text-center" id="giftCard-0" onclick="openGiftModal(0)">
+                        <div class="gift-box-visual">
+                            <div class="gift-bow"></div>
+                            <div class="gift-lid"><div class="gift-ribbon-v"></div></div>
+                            <div class="gift-base"><div class="gift-ribbon-v"></div></div>
+                        </div>
+                        <h5 class="text-gold fw-semibold mb-1">Regalo #1</h5>
+                        <p class="small text-light opacity-75 mb-3">Holi Alesitoo ♥</p>
+                        <span class="gift-status-badge badge-closed" id="giftBadge-0">
+                            <i class="fa-solid fa-gift me-1"></i> Toca para abrir
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Regalo 2 -->
+                <div class="col-sm-6 col-lg-4">
+                    <div class="gift-card gift-emerald text-center" id="giftCard-1" onclick="openGiftModal(1)">
+                        <div class="gift-box-visual">
+                            <div class="gift-bow"></div>
+                            <div class="gift-lid"><div class="gift-ribbon-v"></div></div>
+                            <div class="gift-base"><div class="gift-ribbon-v"></div></div>
+                        </div>
+                        <h5 class="text-gold fw-semibold mb-1">Regalo #2</h5>
+                        <p class="small text-light opacity-75 mb-3">Flores y Sonrisas</p>
+                        <span class="gift-status-badge badge-closed" id="giftBadge-1">
+                            <i class="fa-solid fa-gift me-1"></i> Toca para abrir
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Regalo 3 -->
+                <div class="col-sm-6 col-lg-4">
+                    <div class="gift-card gift-royal text-center" id="giftCard-2" onclick="openGiftModal(2)">
+                        <div class="gift-box-visual">
+                            <div class="gift-bow"></div>
+                            <div class="gift-lid"><div class="gift-ribbon-v"></div></div>
+                            <div class="gift-base"><div class="gift-ribbon-v"></div></div>
+                        </div>
+                        <h5 class="text-gold fw-semibold mb-1">Regalo #3</h5>
+                        <p class="small text-light opacity-75 mb-3">Caminando a Tu Lado</p>
+                        <span class="gift-status-badge badge-closed" id="giftBadge-2">
+                            <i class="fa-solid fa-gift me-1"></i> Toca para abrir
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Regalo 4 -->
+                <div class="col-sm-6 col-lg-4">
+                    <div class="gift-card gift-purple text-center" id="giftCard-3" onclick="openGiftModal(3)">
+                        <div class="gift-box-visual">
+                            <div class="gift-bow"></div>
+                            <div class="gift-lid"><div class="gift-ribbon-v"></div></div>
+                            <div class="gift-base"><div class="gift-ribbon-v"></div></div>
+                        </div>
+                        <h5 class="text-gold fw-semibold mb-1">Regalo #4</h5>
+                        <p class="small text-light opacity-75 mb-3">Miradas y Complicidad</p>
+                        <span class="gift-status-badge badge-closed" id="giftBadge-3">
+                            <i class="fa-solid fa-gift me-1"></i> Toca para abrir
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Regalo 5 -->
+                <div class="col-sm-6 col-lg-4">
+                    <div class="gift-card gift-crimson-gold text-center" id="giftCard-4" onclick="openGiftModal(4)">
+                        <div class="gift-box-visual">
+                            <div class="gift-bow"></div>
+                            <div class="gift-lid"><div class="gift-ribbon-v"></div></div>
+                            <div class="gift-base"><div class="gift-ribbon-v"></div></div>
+                        </div>
+                        <h5 class="text-gold fw-semibold mb-1">Regalo #5</h5>
+                        <p class="small text-light opacity-75 mb-3">Recuerdos Más Lindos</p>
+                        <span class="gift-status-badge badge-closed" id="giftBadge-4">
+                            <i class="fa-solid fa-gift me-1"></i> Toca para abrir
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN FINAL: CUPÓN NAVIDEÑO IMPRIMIBLE -->
+        <section class="my-5 pt-3" id="couponSection">
+            <div class="text-center mb-4 no-print">
+                <h2 class="title-gold h2 mb-2"><i class="fa-solid fa-ticket me-2"></i> Un Último Detalle Especial</h2>
+                <p class="text-light opacity-75">Guárdalo o imprímelo para hacerlo válido cuando tú quieras</p>
+            </div>
+
+            <div class="coupon-wrapper">
+                <div class="golden-coupon">
+                    <div class="coupon-notch-left"></div>
+                    <div class="coupon-notch-right"></div>
+
+                    <div class="coupon-inner text-center">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-2 coupon-badge-print" style="background: rgba(255,215,0,0.18); color: #ffd700; border: 1px solid rgba(255,215,0,0.45);">
+                                <i class="fa-solid fa-crown me-1"></i> PASE DORADO EXCLUSIVO
+                            </span>
+                            <div class="coupon-seal mx-auto mx-sm-0">
+                                <i class="fa-solid fa-star fs-6 mb-1"></i>
+                                <span>3 USOS</span>
+                                <span>2027</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-cursive text-gold display-5 mb-3">Vale Especial para Andrea</h3>
+
+                        <p class="fs-5 fw-medium text-light mx-auto mb-4" style="max-width: 600px; line-height: 1.75;">
+                            “Este cupón es válido 3 veces, pídeme lo que quieras y no me podré negar. Válido todo el 2027.”
+                        </p>
+
+                        <!-- Casillas interactivas para llevar la cuenta de los 3 usos -->
+                        <div class="d-flex justify-content-center flex-wrap gap-3 mb-4">
+                            <div class="coupon-use-box" onclick="toggleCouponUse(this)">
+                                <i class="fa-regular fa-star text-gold"></i>
+                                <span class="small fw-semibold text-light">Uso #1</span>
+                            </div>
+                            <div class="coupon-use-box" onclick="toggleCouponUse(this)">
+                                <i class="fa-regular fa-star text-gold"></i>
+                                <span class="small fw-semibold text-light">Uso #2</span>
+                            </div>
+                            <div class="coupon-use-box" onclick="toggleCouponUse(this)">
+                                <i class="fa-regular fa-star text-gold"></i>
+                                <span class="small fw-semibold text-light">Uso #3</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pt-3" style="border-top: 1px dashed rgba(255,215,0,0.35);">
+                            <small class="text-light opacity-75">
+                                <i class="fa-solid fa-calendar-check text-gold me-1"></i> Vigencia: 1 de Enero al 31 de Diciembre de 2027
+                            </small>
+                            <span class="text-cursive fs-3 text-gold">Alexyto code ♠</span>
+                        </div>
+
+                        <!-- Línea de firma visible únicamente al imprimir -->
+                        <div class="print-only-bar">
+                            <span>Titular: <strong>Andrea Cisneros</strong></span>
+                            <span>Firma de conformidad: _______________________</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 no-print">
+                    <button class="btn btn-gold btn-lg px-4" onclick="printCoupon()">
+                        <i class="fa-solid fa-print me-2"></i> Imprimir Cupón
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-wrapper py-4 text-center mt-5">
+        <p class="mb-1 text-light opacity-75 small">Hecho con mucho cariño y código navideño para <span class="text-gold fw-semibold">Andrea Cisneros</span></p>
+        <p class="mb-0 text-cursive fs-4 text-gold">Con amor, Alexyto code ♠✨</p>
+    </footer>
+
+    <!-- MODAL 1: CARTA ESPECIAL NAVIDEÑA -->
+    <div class="modal fade" id="letterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content letter-modal-body text-start">
+                <div class="modal-header border-0 pb-0 justify-content-end">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-3 p-md-4">
+                    <div class="letter-paper">
+                        <div class="stamp-icon">
+                            <i class="fa-solid fa-snowflake me-1"></i> Polo Norte
+                        </div>
+                        <h3 class="text-cursive text-gold display-5 mb-3">Querida Andrea Cisneros,</h3>
+                        
+                        <p class="mb-3 fs-6 fs-md-5">
+                            En esta época mágica donde las luces iluminan el invierno y la calidez del hogar reconforta el alma, quiero dedicarte este humilde mensaje lleno de gratitud y buenos deseos.
+                        </p>
+                        
+                        <p class="mb-3 fs-6 fs-md-5">
+                            Quiero que sepas que, aunque las cosas entre nosotros hayan cambiado y hoy nuestros caminos sean diferentes, sigues siendo una persona muy especial para mí. No voy a negar que todavía te quiero, que hay recuerdos tuyos que guardo con mucho cariño y que, de alguna manera, sigues ocupando un lugar bonito en mi corazón. 
+                            <br><br>
+                            No sabes cuánto quisiera volver a tener la oportunidad de abrazarte, mirarte a los ojos y recordarte lo importante que eres para mí. No quiero prometerte un cuento perfecto, solo quiero que sepas que mi cariño por ti es sincero. Si algo tengo claro, es que no fuiste una persona más en mi vida; fuiste alguien que dejó una huella que el tiempo no ha podido borrar. Y si algún día nuestros caminos vuelven a encontrarse, me encantaría que la vida nos diera una nueva oportunidad. ❤️
+                        </p>
+
+                        <p class="mb-4 fs-6 fs-md-5">
+                            Gracias por ser parte de este proceso y aventura, y si te hice esto es para agradeser el tiempo que estuviste conmigo en el cual te comentaba cual era mi proposito. Que el amor y la armonía abracen a tu familia hoy y siempre.
+                        </p>
+
+                        <div class="text-end mt-4">
+                            <span class="text-cursive fs-2 text-gold d-block">¡Feliz Navidad ♠!</span>
+                            <small class="text-light opacity-75">Con todo mi cariño Alexyto code✨</small>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn btn-gold px-4" data-bs-dismiss="modal" onclick="showToast('❤️ Mensaje guardado en el corazón')">
+                            <i class="fa-solid fa-heart me-2"></i> Guardar en el Corazón
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: SORPRESA DEL REGALO ABIERTO -->
+    <div class="modal fade" id="giftModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content letter-modal-body text-center">
+                <div class="modal-header border-0 pb-0">
+                    <span class="badge rounded-pill px-3 py-2" style="background: rgba(255,215,0,0.15); color: #ffd700; border: 1px solid rgba(255,215,0,0.35);">
+                        <i class="fa-solid fa-gift me-1"></i> <span id="giftModalTag">Sorpresa Navideña</span>
+                    </span>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <h3 class="text-cursive text-gold display-6 mb-3" id="giftModalTitle">Recuerdos más lindos</h3>
+                    
+                    <div class="gift-reveal-img-wrapper mb-4">
+                        <img id="giftModalImg" src="manos.jpeg" alt="Recuerdo Especial" class="gift-reveal-img">
+                    </div>
+
+                    <div class="p-3 rounded-4 mb-4" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,215,0,0.2);">
+                        <p class="mb-0 text-light" id="giftModalMessage" style="line-height: 1.75; font-size: 0.98rem;">
+                            A pesar de todo aun te sigo queriendo, te deseo lo mejor.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-gold px-4" data-bs-dismiss="modal">
+                        <i class="fa-solid fa-sparkles me-2"></i> ¡Qué lindo detalle!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast Flotante -->
+    <div class="custom-toast" id="customToast">
+        <i class="fa-solid fa-star text-gold"></i>
+        <span id="toastText">¡Feliz Navidad!</span>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ==========================================================================
+           1. ANIMACIÓN DE NIEVE EN CANVAS
+           ========================================================================== */
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, snowflakes = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            const count = Math.min(Math.floor(window.innerWidth / 10), 110);
+            snowflakes = [];
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 3 + 1,
+                    speedY: Math.random() * 1.1 + 0.4,
+                    speedX: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.65 + 0.25
+                });
+            }
+        }
+
+        function updateAndDrawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (let flake of snowflakes) {
+                flake.y += flake.speedY;
+                flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.2;
+
+                if (flake.y > height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x > width) flake.x = 0;
+                if (flake.x < 0) flake.x = width;
+
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(updateAndDrawSnow);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createSnowflakes();
+        });
+
+        /* ==========================================================================
+           2. SISTEMA DE AUDIO MUSICAL (WEB AUDIO API)
+           ========================================================================== */
+        let audioCtx = null;
+        let isPlayingMelody = false;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playOrnamentBell(frequency, element) {
+            try {
+                const context = getAudioContext();
+                const now = context.currentTime;
+
+                const osc1 = context.createOscillator();
+                const osc2 = context.createOscillator();
+                const gainNode = context.createGain();
+
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(frequency, now);
+
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(frequency * 2, now);
+
+                gainNode.gain.setValueAtTime(0.001, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.28, now + 0.02);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+                osc1.connect(gainNode);
+                osc2.connect(gainNode);
+                gainNode.connect(context.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 1.15);
+                osc2.stop(now + 1.15);
+
+                if (element) {
+                    element.classList.add('ornament-glow');
+                    setTimeout(() => element.classList.remove('ornament-glow'), 450);
+                }
+            } catch (e) {
+                console.warn('Audio no disponible:', e);
+            }
+        }
+
+        function triggerStarEffect() {
+            const star = document.getElementById('topStar');
+            star.classList.remove('star-burst');
+            void star.offsetWidth;
+            star.classList.add('star-burst');
+
+            const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+            const ornaments = document.querySelectorAll('.tree-ornament');
+            
+            notes.forEach((freq, idx) => {
+                setTimeout(() => {
+                    playOrnamentBell(freq, ornaments[idx % ornaments.length]);
+                }, idx * 110);
+            });
+
+            showToast('✨ ¡Pediste un deseo navideño para Andrea!');
+        }
+
+        function playJingleBellTune() {
+            if (isPlayingMelody) return;
+            isPlayingMelody = true;
+
+            const btn = document.getElementById('btnMelody');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-volume-high fa-beat me-2"></i> Sonando...';
+
+            const E5 = 659.25, G5 = 783.99, C5 = 523.25, D5 = 587.33, F5 = 698.46;
+            const melody = [
+                { f: E5, d: 220 }, { f: E5, d: 220 }, { f: E5, d: 440 },
+                { f: E5, d: 220 }, { f: E5, d: 220 }, { f: E5, d: 440 },
+                { f: E5, d: 220 }, { f: G5, d: 220 }, { f: C5, d: 300 }, { f: D5, d: 150 }, { f: E5, d: 650 },
+                { f: F5, d: 220 }, { f: F5, d: 220 }, { f: F5, d: 300 }, { f: F5, d: 150 },
+                { f: F5, d: 220 }, { f: E5, d: 220 }, { f: E5, d: 220 }, { f: E5, d: 150 },
+                { f: E5, d: 220 }, { f: D5, d: 220 }, { f: D5, d: 220 }, { f: E5, d: 220 }, { f: D5, d: 400 }, { f: G5, d: 450 }
+            ];
+
+            const ornaments = document.querySelectorAll('.tree-ornament');
+            let elapsed = 0;
+
+            melody.forEach((note, index) => {
+                setTimeout(() => {
+                    const randomOrnament = ornaments[index % ornaments.length];
+                    playOrnamentBell(note.f, randomOrnament);
+                }, elapsed);
+                elapsed += note.d + 45;
+            });
+
+            setTimeout(() => {
+                isPlayingMelody = false;
+                btn.innerHTML = originalHTML;
+            }, elapsed + 200);
+        }
+
+        /* ==========================================================================
+           3. CARTA NAVIDEÑA ESPECIAL
+           ========================================================================== */
+        function openSpecialLetter() {
+            playOrnamentBell(880.00, null);
+            const letterModal = new bootstrap.Modal(document.getElementById('letterModal'));
+            letterModal.show();
+        }
+
+        /* ==========================================================================
+           4. SECCIÓN DE REGALOS INTERACTIVOS
+           ========================================================================== */
+        const giftsData = [
+            {
+                tag: "Regalo #1 • Holi Alesitoo ♥",
+                title: "Nuestras Manos Entrelazadas",
+                image: "manos.jpeg",
+                fallbackSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'><rect width='800' height='500' fill='%2316243d'/><text x='400' y='230' font-size='75' text-anchor='middle'>🤝❤️</text><text x='400' y='310' font-family='sans-serif' font-size='26' fill='%23ffd700' text-anchor='middle'>Holi Alesitoo ♥ (manos.jpeg)</text></svg>",
+                message: "Ver ese 'Holi Alesitoo ♥' escrito en mi mano mientras me tomabas fuerte es de los recuerdos más tiernos que guardo. Todavía recuerdo con una sonrisa cuando me llamabas así y lo feliz que me hacía tener tu mano junto a la mía."
+            },
+            {
+                tag: "Regalo #2 • Detalles Inolvidables",
+                title: "Un Ramo Lleno de Color",
+                image: "flores.jpeg",
+                fallbackSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'><rect width='800' height='500' fill='%231a2e2b'/><text x='400' y='230' font-size='75' text-anchor='middle'>💐✨</text><text x='400' y='310' font-family='sans-serif' font-size='26' fill='%23ffd700' text-anchor='middle'>Flores para Ti (flores.jpeg)</text></svg>",
+                message: "Cada flor de ese ramo llevaba las ganas de verte sonreír y recordarte lo especial que eres para mí. Porque personas tan bonitas como tú siempre merecen detalles llenos de luz y alegría."
+            },
+            {
+                tag: "Regalo #3 • Compañía",
+                title: "Tomados del Brazo",
+                image: "brazos.jpeg",
+                fallbackSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'><rect width='800' height='500' fill='%23161b33'/><text x='400' y='230' font-size='75' text-anchor='middle'>🖤✨</text><text x='400' y='310' font-family='sans-serif' font-size='26' fill='%23ffd700' text-anchor='middle'>Caminando Juntos (brazos.jpeg)</text></svg>",
+                message: "Caminar tomado de tu brazo se sentía como tener el mundo entero en calma. Gracias por cada paso compartido, por escuchar cuál era mi propósito y por haber sido mi mejor compañía."
+            },
+            {
+                tag: "Regalo #4 • Complicidad",
+                title: "Nuestras Miradas",
+                image: "lentes.jpeg",
+                fallbackSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'><rect width='800' height='500' fill='%2323153c'/><text x='400' y='230' font-size='75' text-anchor='middle'>🤓💫</text><text x='400' y='310' font-family='sans-serif' font-size='26' fill='%23ffd700' text-anchor='middle'>Selfie Juntos (lentes.jpeg)</text></svg>",
+                message: "Esta foto siempre me saca una sonrisa por nuestra complicidad y tu mirada tan bonita. Dejaste una huella en mi vida que ni el tiempo ni la distancia han podido borrar."
+            },
+            {
+                tag: "Regalo #5 • Recuerdos Más Lindos",
+                title: "Siempre en Mi Corazón",
+                image: "juntos.jpeg",
+                fallbackSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'><rect width='800' height='500' fill='%232b0f1c'/><text x='400' y='230' font-size='75' text-anchor='middle'>❤️♠️</text><text x='400' y='310' font-family='sans-serif' font-size='26' fill='%23ffd700' text-anchor='middle'>Juntos (juntos.jpeg)</text></svg>",
+                message: "A pesar de todo aun te sigo queriendo, te deseo lo mejor. Que esta Navidad te abrace con mucha paz y, si algún día nuestros caminos vuelven a cruzarse, aquí seguiré con el cariño intacto. ♠️"
+            }
+        ];
+
+        function openGiftModal(index) {
+            const gift = giftsData[index];
+            if (!gift) return;
+
+            playOrnamentBell(659.25, null);
+            setTimeout(() => playOrnamentBell(987.77, null), 100);
+            launchConfetti();
+
+            const card = document.getElementById(`giftCard-${index}`);
+            const badge = document.getElementById(`giftBadge-${index}`);
+            if (card && badge) {
+                card.classList.add('opened');
+                badge.className = 'gift-status-badge badge-opened';
+                badge.innerHTML = '<i class="fa-solid fa-check-circle me-1"></i> Abierto (Ver de nuevo)';
+            }
+
+            document.getElementById('giftModalTag').textContent = gift.tag;
+            document.getElementById('giftModalTitle').textContent = gift.title;
+            document.getElementById('giftModalMessage').textContent = gift.message;
+
+            const imgEl = document.getElementById('giftModalImg');
+            imgEl.onerror = function() {
+                this.onerror = null;
+                this.src = gift.fallbackSvg;
+            };
+            imgEl.src = gift.image;
+
+            const giftModal = new bootstrap.Modal(document.getElementById('giftModal'));
+            giftModal.show();
+        }
+
+        function launchConfetti() {
+            const colors = ['#ffd700', '#ff2a3f', '#ffffff', '#2ecc71', '#ffae00'];
+            for (let i = 0; i < 38; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.left = (window.innerWidth / 2 + (Math.random() * 140 - 70)) + 'px';
+                piece.style.top = (window.innerHeight / 2) + 'px';
+                document.body.appendChild(piece);
+
+                const destX = (Math.random() - 0.5) * 450;
+                const destY = (Math.random() - 0.8) * 450;
+                const rotation = Math.random() * 720;
+
+                piece.animate([
+                    { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${destX}px, ${destY}px) rotate(${rotation}deg)`, opacity: 0 }
+                ], {
+                    duration: 1100 + Math.random() * 500,
+                    easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+                }).onfinish = () => piece.remove();
+            }
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('customToast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3200);
+        }
+
+        /* ==========================================================================
+           5. CUPÓN NAVIDEÑO IMPRIMIBLE
+           ========================================================================== */
+        function toggleCouponUse(element) {
+            element.classList.toggle('used');
+            const icon = element.querySelector('i');
+            if (element.classList.contains('used')) {
+                icon.className = 'fa-solid fa-star text-gold';
+                showToast('⭐ Uso marcado en tu cupón');
+            } else {
+                icon.className = 'fa-regular fa-star text-gold';
+            }
+        }
+
+        function printCoupon() {
+            playOrnamentBell(783.99, null);
+            showToast('🖨️ Preparando tu cupón para imprimir...');
+            setTimeout(() => {
+                window.print();
+            }, 350);
+        }
+
+        window.onload = function() {
+            resizeCanvas();
+            createSnowflakes();
+            updateAndDrawSnow();
+        };
+    </script>
+</body>
+</html>
